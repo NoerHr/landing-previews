@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matez Cleaning, Indooroopilly (preview concept)</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* Personalisasi token dari identitas Matez: logo kuning-hitam.
+     Satu aksen diganti, struktur kit tetap. */
+  :root {
+    --kit-paper: #fff9ea;
+    --kit-paper-2: #f7ecd2;
+    --kit-ink: #1a1a17;
+    --kit-pine: #1c1c1a;
+    --kit-pine-2: #33332e;
+    --kit-accent: #f5c518;
+    --kit-clay: #b7791f;
+    --kit-muted: #5c584c;
+    --kit-line: rgba(26, 26, 23, 0.18);
+  }
+  body { margin: 0; }
+  .preview-bar { background: var(--kit-ink); color: var(--kit-accent); padding: 10px 20px; font: 700 13px var(--kit-font-sans); text-align: center; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  header.site { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; }
+  .brand { font: 800 22px var(--kit-font-sans); letter-spacing: -0.02em; white-space: nowrap; }
+  .brand em { font-family: var(--kit-font-serif); font-weight: 400; }
+  nav.main { display: flex; gap: 28px; }
+  @media (max-width: 760px) {
+    nav.main { display: none; }
+    .brand { font-size: 19px; }
+    header.site .kit-btn { padding: 12px 18px; min-height: 48px; white-space: nowrap; }
+  }
+  .hero { display: grid; gap: 40px; padding: 36px 0 64px; align-items: center; }
+  @media (min-width: 920px) { .hero { grid-template-columns: 1.05fr 0.95fr; padding-top: 56px; } }
+  h1 { margin: 0 0 20px; font-size: clamp(46px, 8vw, 88px); line-height: 0.98; letter-spacing: -0.035em; }
+  h1 em { font-family: var(--kit-font-serif); font-weight: 400; }
+  .lede { font-size: 19px; line-height: 1.6; color: var(--kit-muted); max-width: 46ch; margin: 0 0 30px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .proof { margin-top: 26px; font-weight: 700; }
+  .proof span { display: inline-block; margin: 0 8px 8px 0; padding: 8px 14px; border: 1.5px solid var(--kit-ink); border-radius: 999px; background: #fffdf5; }
+  section.block { padding: 72px 0; }
+  h2 { margin: 0 0 14px; font-size: clamp(34px, 5.5vw, 56px); letter-spacing: -0.03em; line-height: 1.02; }
+  h2 em { font-family: var(--kit-font-serif); font-weight: 400; }
+  .section-lede { color: var(--kit-muted); font-size: 18px; line-height: 1.6; max-width: 56ch; margin: 0 0 36px; }
+  .split { display: grid; gap: 36px; }
+  @media (min-width: 920px) { .split { grid-template-columns: 0.9fr 1.1fr; align-items: start; } }
+  footer.site { background: var(--kit-ink); color: var(--kit-paper); padding: 72px 0 110px; }
+  footer.site p { color: #d8d2c0; line-height: 1.65; max-width: 52ch; }
+</style>
+</head>
+<body class="kit-scope">
+<div class="preview-bar">Preview concept prepared for Matez Cleaning. Not the live website. Details from public profiles, prices are estimates to confirm.</div>
+
+<div class="wrap">
+  <header class="site">
+    <div class="brand">Matez <em>Cleaning</em></div>
+    <nav class="main" aria-label="Main">
+      <a class="kit-roll" href="#packages"><span>Packages</span><span aria-hidden="true">Packages</span></a>
+      <a class="kit-roll" href="#quote"><span>Instant estimate</span><span aria-hidden="true">Instant estimate</span></a>
+      <a class="kit-roll" href="#areas"><span>Areas</span><span aria-hidden="true">Areas</span></a>
+      <a class="kit-roll" href="#faq"><span>Questions</span><span aria-hidden="true">Questions</span></a>
+    </nav>
+    <a class="kit-btn" href="#quote">Get my estimate</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>
+          <span class="kit-lines" id="hero-lines">
+            <span class="kit-line" style="--kit-i:0"><span>We clean.</span></span>
+            <span class="kit-line" style="--kit-i:1"><span>You <em>relax,</em></span></span>
+            <span class="kit-line" style="--kit-i:2"><span>mate.</span></span>
+          </span>
+        </h1>
+        <p class="lede kit-reveal" data-variant="up" style="--kit-delay:260ms">Domestic, commercial, and real estate cleaning from Indooroopilly. Pick a package, see a price range in 30 seconds, then book without the back-and-forth.</p>
+        <div class="cta-row kit-reveal" data-variant="up" style="--kit-delay:380ms">
+          <span class="kit-magnetic" id="magnetic"><a class="kit-btn" href="#quote">Price my clean</a></span>
+          <a class="kit-btn" data-tone="ghost" href="tel:+61451667754">Call 0451 667 754</a>
+        </div>
+        <p class="proof kit-reveal" data-variant="up" style="--kit-delay:500ms">
+          <span>Fully insured</span><span>Eco-friendly products</span><span>Indooroopilly and surrounds</span>
+        </p>
+      </div>
+      <div class="kit-reveal" data-variant="clip" style="--kit-delay:200ms">
+        <div class="kit-ba" id="ba" style="--kit-ba-pos:50%">
+          <div class="kit-ba-layer kit-ba-before">Before photo</div>
+          <div class="kit-ba-layer kit-ba-after">After photo</div>
+          <span class="kit-ba-tag" data-side="before">Before</span>
+          <span class="kit-ba-tag" data-side="after">After</span>
+          <div class="kit-ba-handle" aria-hidden="true"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" id="ba-range">
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="kit-marquee" id="marquee" data-paused="false">
+  <div class="kit-marquee-track" aria-hidden="true" id="marquee-track"></div>
+  <span class="kit-sr-only">Basic domestic, regular domestic, premium domestic, commercial, real estate and pre-sale, specialty cleaning</span>
+  <button type="button" class="kit-marquee-pause" id="marquee-pause" aria-pressed="false">Pause</button>
+</div>
+
+<div class="wrap">
+  <section class="block" id="packages">
+    <h2 class="kit-reveal" data-variant="up">Three packages.<br>No <em>guesswork.</em></h2>
+    <p class="section-lede kit-reveal" data-variant="up">The same Basic, Regular, and Premium packages Matez already promotes, laid out so a visitor can choose in one scroll.</p>
+    <div class="kit-stack" id="stack">
+      <article class="kit-stack-card" style="--kit-i:0">
+        <p class="kit-muted" style="margin-top:0;font-weight:700">The essentials</p>
+        <h3 style="margin:0 0 10px;font-size:clamp(26px,4vw,40px);letter-spacing:-0.02em">Basic domestic</h3>
+        <p class="kit-muted" style="margin:0;line-height:1.65;max-width:58ch">Dusting, vacuuming, kitchen and bathroom cleaning, and a general tidy-up. The reset button for busy weeks.</p>
+      </article>
+      <article class="kit-stack-card" style="--kit-i:1">
+        <p class="kit-muted" style="margin-top:0;font-weight:700">Most homes, most weeks</p>
+        <h3 style="margin:0 0 10px;font-size:clamp(26px,4vw,40px);letter-spacing:-0.02em">Regular domestic</h3>
+        <p class="kit-muted" style="margin:0;line-height:1.65;max-width:58ch">Surface cleaning, kitchen and bathroom detail, bin tidy, and flexible scheduling around your routine.</p>
+      </article>
+      <article class="kit-stack-card" style="--kit-i:2">
+        <p class="kit-muted" style="margin-top:0;font-weight:700">The deep detail</p>
+        <h3 style="margin:0 0 10px;font-size:clamp(26px,4vw,40px);letter-spacing:-0.02em">Premium domestic</h3>
+        <p class="kit-muted" style="margin:0;line-height:1.65;max-width:58ch">Everything in Regular, plus deep kitchen and bathroom work, glass and mirrors, skirting boards, and detailed dusting.</p>
+      </article>
+      <article class="kit-stack-card" style="--kit-i:3">
+        <p class="kit-muted" style="margin-top:0;font-weight:700">Warehouse to washroom</p>
+        <h3 style="margin:0 0 10px;font-size:clamp(26px,4vw,40px);letter-spacing:-0.02em">Commercial and real estate</h3>
+        <p class="kit-muted" style="margin:0;line-height:1.65;max-width:58ch">Offices, warehouses, washrooms, and pre-sale cleans. Book a site inspection and get a written scope before anyone starts.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="quote" style="padding-top:24px">
+    <div class="split">
+      <div>
+        <h2 class="kit-reveal" data-variant="up">Your price,<br><em>before</em> you call.</h2>
+        <p class="section-lede kit-reveal" data-variant="up">Matez already runs fixed-price specials on social media. This calculator turns that habit into a page that captures the booking instead of a DM thread.</p>
+      </div>
+      <div class="kit-quote kit-reveal" data-variant="scale">
+        <div class="kit-quote-grid">
+          <div class="kit-field">
+            <label id="lbl-bed">Bedrooms</label>
+            <div class="kit-stepper" role="group" aria-labelledby="lbl-bed">
+              <button type="button" data-step="bed:-1" aria-label="Fewer bedrooms">−</button>
+              <output id="bed-out" aria-live="polite">3</output>
+              <button type="button" data-step="bed:1" aria-label="More bedrooms">+</button>
+            </div>
+          </div>
+          <div class="kit-field">
+            <label id="lbl-bath">Bathrooms</label>
+            <div class="kit-stepper" role="group" aria-labelledby="lbl-bath">
+              <button type="button" data-step="bath:-1" aria-label="Fewer bathrooms">−</button>
+              <output id="bath-out" aria-live="polite">2</output>
+              <button type="button" data-step="bath:1" aria-label="More bathrooms">+</button>
+            </div>
+          </div>
+          <div class="kit-field">
+            <label for="clean-type">Package</label>
+            <select id="clean-type">
+              <option value="0.85">Basic domestic</option>
+              <option value="1" selected>Regular domestic</option>
+              <option value="1.6">Premium domestic</option>
+            </select>
+          </div>
+        </div>
+        <div class="kit-quote-result">
+          <div>
+            <div class="kit-muted" style="font-weight:700;margin-bottom:6px">Estimated range</div>
+            <div class="kit-quote-price" id="price" aria-live="polite">A$0–0</div>
+            <p class="kit-muted" style="margin:8px 0 0;max-width:42ch;line-height:1.55">Preview estimate only. Matez confirms the final price after photos or a site inspection.</p>
+          </div>
+          <a class="kit-btn" href="mailto:info@matezcleaning.com.au?subject=Cleaning%20estimate%20request">Lock in this estimate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="areas" style="padding-top:24px">
+    <h2 class="kit-reveal" data-variant="up">Based in <em>Indooroopilly.</em></h2>
+    <p class="section-lede kit-reveal" data-variant="up">Servicing Indooroopilly and surrounding suburbs. Confirm the exact list with Matez before launch, then each suburb can get its own page for local search.</p>
+    <ul class="kit-hoverlist kit-reveal" data-variant="up">
+      <li><a href="#quote"><span>Indooroopilly</span><small>Home base</small></a></li>
+      <li><a href="#quote"><span>Taringa</span><small>Surrounds</small></a></li>
+      <li><a href="#quote"><span>Toowong</span><small>Surrounds</small></a></li>
+      <li><a href="#quote"><span>St Lucia</span><small>Surrounds</small></a></li>
+      <li><a href="#quote"><span>Kenmore</span><small>Surrounds</small></a></li>
+    </ul>
+  </section>
+
+  <section class="block" id="faq" style="padding-top:24px">
+    <h2 class="kit-reveal" data-variant="up">Asked before<br>every <em>first</em> clean.</h2>
+    <div class="kit-acc" id="acc">
+      <div class="kit-acc-item" data-open="true">
+        <h3 style="margin:0"><button type="button" class="kit-acc-btn" aria-expanded="true">How do I book?<span class="kit-acc-icon" aria-hidden="true">+</span></button></h3>
+        <div class="kit-acc-panel"><div><p>Call 0451 667 754 or email info@matezcleaning.com.au with your suburb, bedrooms, and bathrooms. You get a confirmed price before the clean, not after.</p></div></div>
+      </div>
+      <div class="kit-acc-item" data-open="false">
+        <h3 style="margin:0"><button type="button" class="kit-acc-btn" aria-expanded="false">Are you insured?<span class="kit-acc-icon" aria-hidden="true">+</span></button></h3>
+        <div class="kit-acc-panel" hidden><div><p>Yes. Matez promotes fully insured cleaning with eco-friendly products across its domestic and commercial work.</p></div></div>
+      </div>
+      <div class="kit-acc-item" data-open="false">
+        <h3 style="margin:0"><button type="button" class="kit-acc-btn" aria-expanded="false">Do you clean offices and warehouses?<span class="kit-acc-icon" aria-hidden="true">+</span></button></h3>
+        <div class="kit-acc-panel" hidden><div><p>Yes, from warehouses and stairwells to washrooms and kitchenettes. Commercial work starts with a site inspection and a written scope.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <h2>Quality cleaning<br>you can <em>trust.</em></h2>
+    <p>Matez Cleaning, 17/27 Stanley St, Indooroopilly QLD 4068. Call 0451 667 754 or email info@matezcleaning.com.au.</p>
+    <p style="margin-top:26px"><a class="kit-btn" data-tone="accent" href="#quote">Price my clean</a></p>
+  </div>
+</footer>
+
+<div class="kit-sticky-cta" id="sticky-cta" aria-hidden="true">
+  <a class="kit-btn" data-tone="ghost" href="tel:+61451667754" tabindex="-1">Call Matez</a>
+  <a class="kit-btn" data-tone="accent" href="#quote" tabindex="-1">Get my estimate</a>
+</div>
+
+<script>
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(() => document.getElementById("hero-lines").classList.add("is-in"));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+  }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".kit-reveal").forEach((el) => io.observe(el));
+  setTimeout(() => {
+    document.querySelectorAll(".kit-reveal").forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) el.classList.add("is-in");
+    });
+  }, 1400);
+
+  const mag = document.getElementById("magnetic");
+  mag.addEventListener("mousemove", (e) => {
+    if (matchMedia("(pointer: coarse)").matches || reduced) return;
+    const r = mag.getBoundingClientRect();
+    mag.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.28).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1)}px)`;
+  });
+  mag.addEventListener("mouseleave", () => { mag.style.transform = ""; });
+
+  const ba = document.getElementById("ba");
+  document.getElementById("ba-range").addEventListener("input", (e) => {
+    ba.style.setProperty("--kit-ba-pos", e.target.value + "%");
+  });
+
+  const services = ["Basic domestic", "Regular domestic", "Premium domestic", "Commercial", "Real estate and pre-sale", "Specialty cleaning"];
+  document.getElementById("marquee-track").innerHTML =
+    [...services, ...services].map((s) => `<span class="kit-marquee-item">${s}</span>`).join("");
+  const marquee = document.getElementById("marquee");
+  const pauseBtn = document.getElementById("marquee-pause");
+  pauseBtn.addEventListener("click", () => {
+    const paused = marquee.dataset.paused !== "true";
+    marquee.dataset.paused = String(paused);
+    pauseBtn.textContent = paused ? "Play" : "Pause";
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+  });
+
+  const cards = [...document.querySelectorAll(".kit-stack-card")];
+  function stackUpdate() {
+    if (reduced) return;
+    cards.forEach((el, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      const r = el.getBoundingClientRect();
+      const nr = next.getBoundingClientRect();
+      const covered = Math.min(1, Math.max(0, (r.bottom - nr.top) / r.height));
+      el.style.transform = `scale(${1 - covered * 0.045})`;
+      el.style.filter = `brightness(${1 - covered * 0.14})`;
+    });
+  }
+  addEventListener("scroll", () => requestAnimationFrame(stackUpdate), { passive: true });
+  stackUpdate();
+
+  const state = { bed: 3, bath: 2 };
+  const limits = { bed: [1, 8], bath: [1, 5] };
+  function price() {
+    const mult = Number(document.getElementById("clean-type").value);
+    const raw = (90 + state.bed * 35 + state.bath * 30) * mult;
+    const round5 = (n) => Math.round(n / 5) * 5;
+    document.getElementById("price").textContent = `A$${round5(raw * 0.85)}–${round5(raw * 1.15)}`;
+    document.getElementById("bed-out").textContent = state.bed;
+    document.getElementById("bath-out").textContent = state.bath;
+  }
+  document.querySelectorAll("[data-step]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [key, delta] = btn.dataset.step.split(":");
+      const [min, max] = limits[key];
+      state[key] = Math.min(max, Math.max(min, state[key] + Number(delta)));
+      price();
+    });
+  });
+  document.getElementById("clean-type").addEventListener("change", price);
+  price();
+
+  document.querySelectorAll(".kit-acc-item").forEach((item) => {
+    const btn = item.querySelector(".kit-acc-btn");
+    const panel = item.querySelector(".kit-acc-panel");
+    btn.addEventListener("click", () => {
+      const open = item.dataset.open === "true";
+      document.querySelectorAll(".kit-acc-item").forEach((other) => {
+        other.dataset.open = "false";
+        other.querySelector(".kit-acc-btn").setAttribute("aria-expanded", "false");
+        other.querySelector(".kit-acc-panel").hidden = true;
+      });
+      if (!open) {
+        item.dataset.open = "true";
+        btn.setAttribute("aria-expanded", "true");
+        panel.hidden = false;
+      }
+    });
+  });
+
+  const sticky = document.getElementById("sticky-cta");
+  function stickyUpdate() {
+    const show = scrollY > 520;
+    sticky.classList.toggle("is-in", show);
+    sticky.setAttribute("aria-hidden", String(!show));
+    sticky.querySelectorAll("a").forEach((a) => { a.tabIndex = show ? 0 : -1; });
+  }
+  addEventListener("scroll", stickyUpdate, { passive: true });
+  stickyUpdate();
+</script>
+</body>
+</html>
