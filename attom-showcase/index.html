@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attom Window Cleaning — Showcase concept</title>
+<style>
+  :root{
+    --ink:#08161d; --ink2:#0b2230; --paper:#eef6f3; --mint:#8fd8c7; --sky:#7cc7e8;
+    --clay:#e08a3c; --muted:#9db8c2; --line:rgba(238,246,243,.16);
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);overflow-x:hidden}
+  .bar{background:var(--mint);color:var(--ink);padding:9px 18px;font:700 13px var(--sans);text-align:center}
+  .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+  .brand{font-weight:800;font-size:21px;letter-spacing:-.02em;white-space:nowrap}
+  .brand em{font-family:var(--serif);font-weight:400;color:var(--mint)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border-radius:999px;
+       background:var(--mint);color:var(--ink);font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px;
+       transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+  .btn:hover{transform:translateY(-2px) scale(1.02)}
+  .btn.ghost{background:transparent;color:var(--paper);border:1.5px solid var(--line)}
+  header .btn{min-height:48px;padding:12px 20px}
+  @media(max-width:640px){.brand{font-size:16px}header .btn{padding:10px 14px;font-size:14px}}
+
+  /* HERO — drag the squeegee */
+  .hero{padding:26px 0 70px}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--mint);margin:0 0 16px}
+  h1{margin:0 0 18px;font-size:clamp(48px,9vw,104px);line-height:.95;letter-spacing:-.035em}
+  h1 em{font-family:var(--serif);font-weight:400;color:var(--mint)}
+  .lede{color:var(--muted);font-size:19px;line-height:1.6;max-width:52ch;margin:0 0 34px}
+  .glass{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/8;min-height:300px;
+         touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+  .glass .clean{position:absolute;inset:0;background:
+      radial-gradient(120% 90% at 80% 0%,#bfe9f7 0%,transparent 55%),
+      linear-gradient(160deg,#3d8fb8 0%,#7cc7e8 45%,#cdeef2 78%,#8fd8c7 100%)}
+  .glass .clean::after{content:"";position:absolute;inset:0;background:
+      radial-gradient(6px 6px at 22% 30%,#fff 0 40%,transparent 60%),
+      radial-gradient(4px 4px at 68% 22%,#fff 0 40%,transparent 60%),
+      radial-gradient(5px 5px at 84% 58%,#fff 0 40%,transparent 60%),
+      radial-gradient(4px 4px at 40% 72%,#fff 0 40%,transparent 60%)}
+  .glass .dirty{position:absolute;inset:0;background:
+      radial-gradient(90% 80% at 30% 20%,rgba(120,110,80,.55),transparent 60%),
+      radial-gradient(70% 90% at 78% 70%,rgba(90,95,80,.6),transparent 65%),
+      linear-gradient(160deg,#5d6a63,#77837a 55%,#98a294);
+      clip-path:inset(0 0 0 var(--wipe,42%))}
+  .glass .dirty::after{content:"";position:absolute;inset:0;opacity:.5;background:
+      repeating-linear-gradient(97deg,transparent 0 46px,rgba(60,60,50,.35) 46px 49px,transparent 49px 110px)}
+  .squeegee{position:absolute;top:0;bottom:0;left:var(--wipe,42%);width:3px;background:#fff;box-shadow:0 0 24px rgba(255,255,255,.8)}
+  .squeegee::after{content:"⇔ drag";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      background:#fff;color:var(--ink);font:800 13px var(--sans);padding:10px 16px;border-radius:999px;white-space:nowrap}
+  .glass .tag{position:absolute;bottom:16px;font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;
+      background:rgba(8,22,29,.72);color:#fff;padding:8px 14px;border-radius:999px}
+  .tag.l{left:16px}.tag.r{right:16px}
+  .proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .proof span{border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
+  .proof b{color:var(--mint)}
+
+  .marquee{border-block:1px solid var(--line);padding:16px 0;overflow:hidden;white-space:nowrap}
+  .marquee-track{display:inline-block;animation:scroll 26s linear infinite;font-weight:800;font-size:20px;letter-spacing:-.01em}
+  .marquee-track span{margin:0 22px}.marquee-track i{color:var(--mint);font-style:normal}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:76px 0}
+  h2{margin:0 0 14px;font-size:clamp(36px,6vw,62px);letter-spacing:-.03em;line-height:1}
+  h2 em{font-family:var(--serif);font-weight:400;color:var(--mint)}
+  .sub{color:var(--muted);font-size:18px;line-height:1.6;max-width:56ch;margin:0 0 38px}
+
+  /* BUILDER */
+  .builder{display:grid;gap:34px;background:var(--ink2);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,44px)}
+  @media(min-width:920px){.builder{grid-template-columns:1.05fr .95fr;align-items:center}}
+  .house{display:grid;gap:12px}
+  .floor{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .floor[hidden]{display:none}
+  .win{aspect-ratio:1/1.25;border-radius:10px;border:2px solid var(--line);background:linear-gradient(160deg,#274b5c,#16303f);
+       cursor:pointer;padding:0;position:relative;transition:all .3s}
+  .win::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.35) 50%,transparent 58%);opacity:0;transition:opacity .3s}
+  .win.on{background:linear-gradient(160deg,#7cc7e8,#cdeef2);border-color:var(--mint);box-shadow:0 0 22px rgba(124,199,232,.45)}
+  .win.on::after{opacity:1}
+  .roof{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--clay),#c96f2e);margin-bottom:2px}
+  .hint{color:var(--muted);font-size:14px;margin:4px 0 0}
+  .ctl label{display:block;font-weight:800;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+  .chip{min-height:48px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;
+        color:var(--paper);font:700 15px var(--sans);cursor:pointer;transition:all .2s}
+  .chip[aria-pressed="true"]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+  .price{font-size:clamp(44px,7vw,68px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:6px 0 8px}
+  .price small{font-size:17px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .fine{color:var(--muted);line-height:1.55;margin:0 0 24px;max-width:44ch}
+
+  /* REVIEWS drag carousel */
+  .rail{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 22px;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail:active{cursor:grabbing}
+  .card{flex:0 0 min(420px,86vw);scroll-snap-align:start;background:var(--ink2);border:1px solid var(--line);
+        border-radius:22px;padding:30px;margin:0}
+  .stars{color:var(--clay);letter-spacing:4px;font-size:18px;margin-bottom:16px}
+  .card p{font-size:20px;line-height:1.55;margin:0 0 18px}
+  .card footer{color:var(--muted);font-weight:700}
+
+  .stack{display:grid;gap:16px}
+  .svc{position:sticky;border-radius:22px;padding:clamp(24px,4vw,40px);border:1px solid var(--line)}
+  .svc:nth-child(1){top:18px;background:#0e2c3d}.svc:nth-child(2){top:34px;background:#0d3542}
+  .svc:nth-child(3){top:50px;background:#0c3d47}.svc:nth-child(4){top:66px;background:#0b474a}
+  .svc small{letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--mint);font-size:12px}
+  .svc h3{margin:10px 0 8px;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}
+  .svc p{margin:0;color:var(--muted);line-height:1.65;max-width:58ch;font-size:17px}
+
+  footer.site{border-top:1px solid var(--line);padding:76px 0 120px}
+  footer.site p{color:var(--muted);line-height:1.65;max-width:52ch}
+  .sticky{position:fixed;left:14px;right:14px;bottom:14px;display:flex;gap:10px;z-index:9;
+          transform:translateY(90px);transition:transform .35s}
+  .sticky.in{transform:none}
+  .sticky .btn{flex:1}
+  @media(min-width:920px){.sticky{display:none}}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bar">Showcase concept prepared for Attom Window Cleaning — not the live website. Prices are estimates to confirm with Tom.</div>
+<div class="wrap">
+  <header>
+    <div class="brand">Attom <em>Window Cleaning</em></div>
+    <a class="btn" href="#builder">Price my windows</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="kicker">Taringa · Brisbane's west · Owner-operator</p>
+      <h1>Drag the dirt<br>off the <em>glass.</em></h1>
+      <p class="lede">That's the whole pitch: Tom turns foggy, streaked windows back into clear glass — screens, tracks and balustrades included, up to three storeys. Try it.</p>
+      <div class="glass" id="glass" role="slider" aria-label="Drag to wipe the glass clean" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" tabindex="0">
+        <div class="clean"></div>
+        <div class="dirty"></div>
+        <div class="squeegee"></div>
+        <span class="tag l">After</span><span class="tag r">Before</span>
+      </div>
+      <div class="proof">
+        <span><b>5.0</b> · 100+ Google reviews</span>
+        <span>Every review five stars</span>
+        <span>Open Saturdays</span>
+        <span>Call <b>0408 633 639</b></span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+<div class="wrap">
+  <section id="builder">
+    <h2 class="reveal">Build your clean.<br>See your <em>price.</em></h2>
+    <p class="sub reveal">Tap the windows on the house, pick your storeys and scope. No phone tag just to learn what a clean costs.</p>
+    <div class="builder reveal">
+      <div>
+        <div class="house" id="house"></div>
+        <p class="hint" id="win-hint">Tap windows to add or remove them.</p>
+      </div>
+      <div class="ctl">
+        <label>Storeys</label>
+        <div class="chips" id="storeys">
+          <button class="chip" data-v="1" aria-pressed="false">1 storey</button>
+          <button class="chip" data-v="2" aria-pressed="true">2 storeys</button>
+          <button class="chip" data-v="3" aria-pressed="false">3 storeys</button>
+        </div>
+        <label>Scope</label>
+        <div class="chips" id="scope">
+          <button class="chip" data-v="0.7" aria-pressed="false">Outside only</button>
+          <button class="chip" data-v="1" aria-pressed="true">Inside + out</button>
+          <button class="chip" data-v="1.35" aria-pressed="false">+ screens &amp; tracks</button>
+        </div>
+        <div class="price"><span id="price">A$0–0</span> <small id="price-note"></small></div>
+        <p class="fine">Preview estimate only — Tom confirms the final price after seeing the property. Then it's one call to book.</p>
+        <a class="btn" href="tel:+61408633639">Call Tom to book</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <h2 class="reveal">100+ reviews.<br>All <em>five stars.</em></h2>
+    <p class="sub reveal">Real words from Attom's public Google reviews. Drag through them.</p>
+    <div class="rail" id="rail">
+      <blockquote class="card"><div class="stars">★★★★★</div><p>"Tom did a great job cleaning our sliding doors and windows inside and out. Very responsive, on time and very thorough."</p><footer>Google review</footer></blockquote>
+      <blockquote class="card"><div class="stars">★★★★★</div><p>"Tom is fantastic. He did a wonderful job of my high windows, 3 stories high, and he was very easy to communicate with."</p><footer>Google review</footer></blockquote>
+      <blockquote class="card"><div class="stars">★★★★★</div><p>"Tom cleaned our window including fly-screen and track today. He did a great job with a reasonable price. Many thanks Tom."</p><footer>Leo · Google review</footer></blockquote>
+      <blockquote class="card"><div class="stars">★★★★★</div><p>Your next review could sit here — this is the proof a basic Google Business Site can't show properly.</p><footer>Showcase concept</footer></blockquote>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <h2 class="reveal">Glass, screens,<br>tracks. <em>Done properly.</em></h2>
+    <p class="sub reveal">The work reviewers actually mention, one card at a time.</p>
+    <div class="stack">
+      <article class="svc"><small>Inside and out</small><h3>Window cleaning</h3><p>House windows and sliding doors cleaned inside and out, including high glass on multi-storey homes.</p></article>
+      <article class="svc"><small>The details others skip</small><h3>Screens and tracks</h3><p>Fly screens and window tracks cleaned as part of the job, not sold as a surprise extra.</p></article>
+      <article class="svc"><small>Pool fences and balconies</small><h3>Glass balustrades</h3><p>Balustrade and pool-fence glass brought back to clear, ready for open homes and weekends.</p></article>
+      <article class="svc"><small>While he is up there</small><h3>Gutter cleaning</h3><p>Gutters cleaned out and scoped on site, with rescheduling handled properly when rain gets in the way.</p></article>
+    </div>
+  </section>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <h2>See Brisbane<br><em>clearly</em> again.</h2>
+    <p>Attom Window Cleaning, Taringa QLD 4068. Servicing Brisbane's western suburbs — exact area list confirmed with Tom before launch.</p>
+    <p>Mon–Fri 7:30am–5:30pm · Sat 9:00am–5:30pm</p>
+    <p style="margin-top:26px"><a class="btn" href="#builder">Price my windows</a> <a class="btn ghost" href="tel:+61408633639">Call 0408 633 639</a></p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn ghost" href="tel:+61408633639" style="background:rgba(8,22,29,.9)">Call Tom</a>
+  <a class="btn" href="#builder">Get my price</a>
+</div>
+
+<script>
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* marquee */
+  const items = ["Windows inside + out","Fly screens","Tracks","Glass balustrades","Sliding doors","Gutters"];
+  const seq = items.map(s=>`<span>${s}</span><i>✦</i>`).join("");
+  document.getElementById("mq").innerHTML = seq + seq;
+
+  /* squeegee wipe */
+  const glass = document.getElementById("glass");
+  let wipe = 42, dragging = false;
+  function setWipe(p){
+    wipe = Math.min(96, Math.max(4, p));
+    glass.style.setProperty("--wipe", wipe + "%");
+    glass.setAttribute("aria-valuenow", Math.round(wipe));
+  }
+  function wipeFromEvent(e){
+    const r = glass.getBoundingClientRect();
+    setWipe(((e.clientX - r.left) / r.width) * 100);
+  }
+  glass.addEventListener("pointerdown", e=>{ dragging = true; glass.setPointerCapture(e.pointerId); wipeFromEvent(e); });
+  glass.addEventListener("pointermove", e=>{ if(dragging) wipeFromEvent(e); });
+  ["pointerup","pointercancel"].forEach(ev=>glass.addEventListener(ev, ()=>dragging=false));
+  glass.addEventListener("keydown", e=>{
+    if(e.key==="ArrowLeft"){ setWipe(wipe-4); e.preventDefault(); }
+    if(e.key==="ArrowRight"){ setWipe(wipe+4); e.preventDefault(); }
+  });
+  if(!reduced){ /* invite drag: gentle sweep once in view */
+    const io = new IntersectionObserver(es=>{
+      es.forEach(en=>{
+        if(en.isIntersecting && !dragging){
+          const t0 = performance.now();
+          (function anim(t){
+            const k = Math.min(1,(t-t0)/1600);
+            if(!dragging) setWipe(42 + Math.sin(k*Math.PI)*26);
+            if(k<1) requestAnimationFrame(anim);
+          })(t0);
+          io.disconnect();
+        }
+      });
+    },{threshold:.5});
+    io.observe(glass);
+  }
+
+  /* house builder */
+  const house = document.getElementById("house");
+  const state = { storeys:2, scope:1 };
+  const floors = [];
+  house.innerHTML = '<div class="roof"></div>';
+  for(let f=0; f<3; f++){
+    const floor = document.createElement("div");
+    floor.className = "floor";
+    for(let w=0; w<6; w++){
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "win"; b.setAttribute("aria-pressed","false");
+      b.setAttribute("aria-label","Toggle window");
+      b.addEventListener("click", ()=>{
+        b.classList.toggle("on");
+        b.setAttribute("aria-pressed", String(b.classList.contains("on")));
+        price();
+      });
+      floor.appendChild(b);
+    }
+    floors.push(floor); house.appendChild(floor);
+  }
+  function syncFloors(){
+    floors.forEach((fl,i)=>{ fl.hidden = i >= state.storeys; });
+  }
+  function chipGroup(id, key, parse){
+    document.querySelectorAll("#"+id+" .chip").forEach(ch=>{
+      ch.addEventListener("click", ()=>{
+        document.querySelectorAll("#"+id+" .chip").forEach(o=>o.setAttribute("aria-pressed","false"));
+        ch.setAttribute("aria-pressed","true");
+        state[key] = parse(ch.dataset.v);
+        syncFloors(); price();
+      });
+    });
+  }
+  chipGroup("storeys","storeys",Number);
+  chipGroup("scope","scope",Number);
+
+  let shownLow = 0, shownHigh = 0;
+  function price(){
+    const wins = house.querySelectorAll(".win.on").length;
+    const effWins = Math.max(wins, 4);
+    const raw = (70 + effWins*9) * (1 + (state.storeys-1)*.35) * state.scope;
+    const r5 = n=>Math.round(n/5)*5;
+    const low = r5(raw*.85), high = r5(raw*1.15);
+    document.getElementById("price-note").textContent =
+      wins ? `· ${wins} windows · ${state.storeys} storey${state.storeys>1?"s":""}` : "· tap windows on the house";
+    const el = document.getElementById("price");
+    if(reduced){ el.textContent = `A$${low}–${high}`; shownLow=low; shownHigh=high; return; }
+    const fromL = shownLow, fromH = shownHigh, t0 = performance.now();
+    (function anim(t){
+      const k = Math.min(1,(t-t0)/450), e = 1-Math.pow(1-k,3);
+      el.textContent = `A$${Math.round(fromL+(low-fromL)*e)}–${Math.round(fromH+(high-fromH)*e)}`;
+      if(k<1) requestAnimationFrame(anim); else { shownLow=low; shownHigh=high; }
+    })(t0);
+  }
+  /* preselect a believable house */
+  [...house.querySelectorAll(".win")].forEach((w,i)=>{ if(i%6!==5 && i<12){ w.classList.add("on"); w.setAttribute("aria-pressed","true"); } });
+  syncFloors(); price();
+
+  /* drag carousel */
+  const rail = document.getElementById("rail");
+  let down=false, startX=0, startScroll=0;
+  rail.addEventListener("pointerdown", e=>{ down=true; startX=e.clientX; startScroll=rail.scrollLeft; });
+  rail.addEventListener("pointermove", e=>{ if(down) rail.scrollLeft = startScroll-(e.clientX-startX); });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>rail.addEventListener(ev, ()=>down=false));
+
+  /* reveals + sticky */
+  const io2 = new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){ en.target.classList.add("in"); io2.unobserve(en.target); }
+  }),{threshold:.15});
+  document.querySelectorAll(".reveal").forEach(el=>io2.observe(el));
+  const sticky = document.getElementById("sticky");
+  addEventListener("scroll", ()=>sticky.classList.toggle("in", scrollY>560), {passive:true});
+</script>
+</body>
+</html>
